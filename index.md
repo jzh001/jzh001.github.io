@@ -4,7 +4,7 @@ layout: homepage
 
 ## About
 
-I’m a Computer Science and Engineering major at UCLA working on LLM steering. I’m interested in how large language models encode behavior, knowledge, and concepts in their internal representations. Previously, I worked on physical AI, multi-objective reinforcement learning, and graph neural networks.
+I’m a Computer Science and Engineering student at UCLA working on LLM steering. I’m interested in how large language models encode behavior, knowledge, and concepts in their internal representations. Previously, I worked on physical AI, multi-objective reinforcement learning, and graph neural networks.
 
 ## Publications
 
