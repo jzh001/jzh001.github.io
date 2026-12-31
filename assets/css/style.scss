@@ -3,18 +3,62 @@
 @use "minimal-light-variables" with ($dark-mode: false);
 @use "minimal-light";
 
-:root {
+@mixin daylight {
   color-scheme: light;
+  --page-bg: #fff;
   --text: #454545;
+  --muted: #595959;
+  --strong: #222;
   --heading: #043361;
   --link: #17618c;
   --rule: #e5e5e5;
+  --link-hover-bg: #eef3f7;
+  --egg-hover-bg: #f4edf9;
+  --profile-icon-filter: none;
+  --theme-edge: #8ca9bf;
+  --theme-horizon: #6e90a7;
+  --theme-night: 0;
+  --theme-sun-position: translate(0, 0);
+  --theme-moon-position: translate(7px, 21px);
+}
+
+@mixin nightfall {
+  color-scheme: dark;
+  --page-bg: #111922;
+  --text: #d4dce5;
+  --muted: #aab8c6;
+  --strong: #f2f6fa;
+  --heading: #eef5fc;
+  --link: #93caff;
+  --rule: #364655;
+  --link-hover-bg: #223345;
+  --egg-hover-bg: #352c49;
+  --profile-icon-filter: invert(0.9);
+  --theme-edge: #6986a3;
+  --theme-horizon: #a0b9d3;
+  --theme-night: 1;
+  --theme-sun-position: translate(-7px, 21px);
+  --theme-moon-position: translate(0, 0);
+}
+
+:root {
+  @include daylight;
+}
+
+:root[data-theme="dark"] {
+  @include nightfall;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include nightfall;
+  }
 }
 
 body {
   margin: 0;
   padding: 0;
-  background: #fff;
+  background: var(--page-bg);
   color: var(--text);
   font: 1rem/1.6 Georgia, "Times New Roman", serif;
 }
@@ -51,6 +95,7 @@ p {
 }
 
 strong {
+  color: var(--strong);
   font-weight: 700;
 }
 
@@ -64,12 +109,14 @@ a:hover {
   color: var(--heading);
 }
 
-a:focus-visible {
+a:focus-visible,
+.theme-toggle:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 3px;
 }
 
 .site-layout {
+  position: relative;
   display: grid;
   grid-template-columns: 232px minmax(0, 650px);
   gap: clamp(2rem, 5vw, 4.875rem);
@@ -78,6 +125,62 @@ a:focus-visible {
   max-width: 960px;
   margin: 0 auto;
   padding: 4rem 1.5rem;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 0.85rem;
+  right: 1.5rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 2.2rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--theme-edge);
+  border-radius: 1.2rem;
+  background: linear-gradient(#fbfdff, #e8f3fb 78%, #daeaf5 79%);
+  cursor: pointer;
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(#132037, #263e5a 78%, #1b304a 79%);
+  opacity: var(--theme-night);
+  content: "";
+}
+
+.theme-toggle:hover {
+  border-color: var(--link);
+}
+
+.theme-toggle svg {
+  position: relative;
+  display: block;
+}
+
+.theme-sun {
+  transform: var(--theme-sun-position);
+}
+
+.theme-moon {
+  transform: var(--theme-moon-position);
+}
+
+.theme-stars {
+  color: #c6dafa;
+  opacity: var(--theme-night);
+}
+
+.theme-horizon {
+  stroke: var(--theme-horizon);
 }
 
 .profile {
@@ -116,11 +219,12 @@ a:focus-visible {
 }
 
 .profile-links a:hover {
-  background: #eef3f7;
+  background: var(--link-hover-bg);
 }
 
 .profile-links img {
   object-fit: contain;
+  filter: var(--profile-icon-filter);
 }
 
 main h2:not(:first-child) {
@@ -184,7 +288,7 @@ main h2:not(:first-child) {
 }
 
 .paper-easter-egg:is(:hover, :focus-visible) {
-  background: #f4edf9;
+  background: var(--egg-hover-bg);
 }
 
 .paper-easter-egg:is(:hover, :focus-visible) .paper-easter-egg-icon {
@@ -192,6 +296,24 @@ main h2:not(:first-child) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  body {
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  .theme-toggle {
+    transition: border-color 240ms ease;
+  }
+
+  .theme-toggle::before,
+  .theme-stars {
+    transition: opacity 410ms ease;
+  }
+
+  .theme-sun,
+  .theme-moon {
+    transition: transform 580ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
   .paper-easter-egg-icon {
     transition: transform 150ms ease-out;
   }
@@ -219,7 +341,7 @@ main h2:not(:first-child) {
 
 .experience-affiliation,
 .experience-dates {
-  color: #595959;
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
@@ -237,7 +359,7 @@ main h2:not(:first-child) {
   top: 0.5rem;
   left: 0.5rem;
   padding: 0.4rem 0.7rem;
-  background: #fff;
+  background: var(--page-bg);
 }
 
 .skip-link:not(:focus) {
@@ -256,6 +378,10 @@ main h2:not(:first-child) {
     max-width: 40.625rem;
     gap: 1.75rem;
     padding: 2rem 1.25rem;
+  }
+
+  .theme-toggle {
+    right: 1.25rem;
   }
 
   .profile {
@@ -282,6 +408,15 @@ main h2:not(:first-child) {
 }
 
 @media print {
+  :root:not([data-theme]),
+  :root[data-theme] {
+    @include daylight;
+  }
+
+  .theme-toggle {
+    display: none;
+  }
+
   .site-layout {
     display: block;
     padding: 0;

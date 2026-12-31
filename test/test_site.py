@@ -49,7 +49,14 @@ class SiteTests(unittest.TestCase):
         stylesheets = {link["href"] for link in home.attributes("link") if link.get("rel") == "stylesheet"}
         self.assertIn("/assets/css/style.css", stylesheets)
         self.assertTrue(home.attributes("img"), "The profile photo is missing")
-        self.assertFalse(home.attributes("script"), "The homepage should work without scripts")
+
+    def test_homepage_theme_toggle_has_an_accessible_fallback(self):
+        home = Document(SITE / "index.html")
+        toggle = next(button for button in home.attributes("button") if button.get("id") == "theme-toggle")
+        self.assertEqual(toggle.get("aria-label"), "Dark mode")
+        self.assertEqual(toggle.get("aria-pressed"), "false")
+        self.assertIn("hidden", toggle, "Hide the control until its script is initialized")
+        self.assertEqual(home.attributes("script"), [{"src": "/assets/js/theme.js"}])
 
     def test_profile_icons_have_accessible_links(self):
         home = Document(SITE / "index.html")
@@ -115,7 +122,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(pdf, Path("assets/pdf/cv.pdf").read_bytes())
         self.assertTrue((SITE / ".nojekyll").is_file())
         self.assertTrue((SITE / "404.html").is_file())
-        for path in ("blog", "readme_preview", "assets/js", "assets/audio", "assets/json", "test"):
+        for path in ("blog", "readme_preview", "assets/js/search", "assets/audio", "assets/json", "test"):
             with self.subTest(path=path):
                 self.assertFalse((SITE / path).exists())
 

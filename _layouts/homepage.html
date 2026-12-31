@@ -6,6 +6,28 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="site-layout">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode" hidden>
+        <svg width="48" height="32" viewBox="0 0 48 32" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="theme-sky-clip">
+              <path d="M0 0h48v25H0z" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#theme-sky-clip)">
+            <g class="theme-stars" fill="#c6dafa">
+              <path d="M12 8v6m-3-3h6M37 5v5m-2.5-2.5h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+              <circle cx="16.5" cy="6" r=".7" />
+              <circle cx="39" cy="16" r=".8" />
+            </g>
+            <g class="theme-sun" stroke="#a35317" stroke-width="1.15" stroke-linecap="round">
+              <circle cx="21" cy="14" r="5.2" fill="#ffc769" />
+              <path d="M21 4.5v2m0 15v2m-9.5-9.5h2m15 0h2m-16.2-6.7 1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M15.7 19.3l-1.4 1.4" fill="none" />
+            </g>
+            <path class="theme-moon" d="M28.8 5.6a8.5 8.5 0 1 0 7.8 12.1 7.4 7.4 0 0 1-7.8-12.1Z" fill="#f7e7ad" />
+          </g>
+          <path class="theme-horizon" d="M7 25h34m-22 4h10" fill="none" stroke-width="1" stroke-linecap="round" />
+        </svg>
+      </button>
       <header class="profile">
         <img class="avatar" src="{{ site.avatar | relative_url }}" alt="" width="116" height="116">
         <h1>{{ site.title | escape }}</h1>
