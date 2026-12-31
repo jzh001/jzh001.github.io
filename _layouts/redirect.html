@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page moved · {{ site.title | escape }}</title>
+    {% assign destination = page.destination | relative_url %}
+    <link rel="canonical" href="{{ page.destination | absolute_url }}">
+    <link rel="icon" href="{{ site.avatar | relative_url }}" type="image/jpeg">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url={{ destination }}">
+  </head>
+  <body>
+    <p>This page has moved. <a href="{{ destination }}">Continue to {{ page.link_label }}</a>.</p>
+  </body>
+</html>

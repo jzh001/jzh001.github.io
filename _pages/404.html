@@ -1,0 +1,18 @@
+---
+layout: null
+title: Page not found
+permalink: /404.html
+---
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include head.html %}
+    <meta name="robots" content="noindex">
+  </head>
+  <body>
+    <main class="error-page">
+      <h1>Page not found</h1>
+      <p><a href="{{ '/' | relative_url }}">Return to {{ site.title | escape }}’s homepage</a>.</p>
+    </main>
+  </body>
+</html>

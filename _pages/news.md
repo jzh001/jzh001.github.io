@@ -1,7 +1,6 @@
 ---
-layout: page
-title: news
+layout: redirect
 permalink: /news/
+destination: /
+link_label: the homepage
 ---
-
-{% include news.liquid %}

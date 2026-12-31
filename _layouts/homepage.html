@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include head.html %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-layout">
+      <header class="profile">
+        <img class="avatar" src="{{ site.avatar | relative_url }}" alt="" width="116" height="116">
+        <h1>{{ site.title | escape }}</h1>
+        <p>CSE @ UCLA</p>
+        <nav class="profile-links" aria-label="Profile links">
+          <a href="{{ site.cv | relative_url }}" aria-label="CV (PDF)" title="CV (PDF)">
+            <img src="{{ '/assets/icons/file-lines.svg' | relative_url }}" alt="" width="20" height="20">
+          </a>
+          <a href="{{ site.scholar | escape }}" aria-label="Google Scholar" title="Google Scholar">
+            <img src="{{ '/assets/icons/google-scholar.svg' | relative_url }}" alt="" width="20" height="20">
+          </a>
+          <a href="{{ site.github | escape }}" aria-label="GitHub" title="GitHub">
+            <img src="{{ '/assets/icons/github.svg' | relative_url }}" alt="" width="20" height="20">
+          </a>
+          <a href="{{ site.linkedin | escape }}" aria-label="LinkedIn" title="LinkedIn">
+            <img src="{{ '/assets/icons/linkedin.svg' | relative_url }}" alt="" width="20" height="20">
+          </a>
+          <a href="mailto:{{ site.email | escape }}" aria-label="Email" title="Email">
+            <img src="{{ '/assets/icons/envelope.svg' | relative_url }}" alt="" width="20" height="20">
+          </a>
+        </nav>
+      </header>
+
+      <main id="main" tabindex="-1">
+        {{ content }}
+      </main>
+    </div>
+  </body>
+</html>
