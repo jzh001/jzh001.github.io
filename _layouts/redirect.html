@@ -6,7 +6,7 @@
     <title>Page moved · {{ site.title | escape }}</title>
     {% assign destination = page.destination | relative_url %}
     <link rel="canonical" href="{{ page.destination | absolute_url }}">
-    <link rel="icon" href="{{ site.avatar | relative_url }}" type="image/jpeg">
+    {% include favicon.html %}
     <meta name="robots" content="noindex">
     <meta http-equiv="refresh" content="0; url={{ destination }}">
   </head>

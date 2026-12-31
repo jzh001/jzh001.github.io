@@ -142,6 +142,8 @@ class SiteTests(unittest.TestCase):
     def test_search_engine_metadata(self):
         home = Document(SITE / "index.html")
         self.assertIn({"rel": "canonical", "href": f"{ORIGIN}/"}, home.attributes("link"))
+        icons = {link["href"] for link in home.attributes("link") if link.get("rel") == "icon"}
+        self.assertEqual(icons, {"/favicon.ico", "/favicon.svg"})
         sitemap = ElementTree.parse(SITE / "sitemap.xml")
         self.assertEqual(sitemap.findtext(".//{*}loc"), f"{ORIGIN}/")
         self.assertIn(f"Sitemap: {ORIGIN}/sitemap.xml", (SITE / "robots.txt").read_text())

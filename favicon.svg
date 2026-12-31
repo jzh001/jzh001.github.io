@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>ZJ</title>
+  <rect width="64" height="64" rx="13" fill="#043361"/>
+  <path fill="#fff5e1" d="M12 19h20v4L19 40h13v5H11v-4l13-17H12zM36 19h16v16c0 7-4 11-10 11-3 0-6-2-8-5l4-3c1 2 2 3 4 3 3 0 5-2 5-6V24H36z"/>
+</svg>

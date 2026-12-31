@@ -9,6 +9,6 @@
 <meta property="og:description" content="{{ site.description | escape }}">
 <meta property="og:url" content="{{ '/' | absolute_url }}">
 {% endif %}
-<link rel="icon" href="{{ site.avatar | relative_url }}" type="image/jpeg">
+{% include favicon.html %}
 <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
