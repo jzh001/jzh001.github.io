@@ -8,7 +8,7 @@ I’m a Computer Science and Engineering major at UCLA working on LLM steering. 
 
 ## Publications
 
-<article class="paper" markdown="1">
+<article class="paper" id="graphallocbench" markdown="1">
   <a class="paper-figure" href="{{ '/assets/img/publication_preview/graphallocbench.webp' | relative_url }}">
     <img src="{{ '/assets/img/publication_preview/graphallocbench.webp' | relative_url }}" width="529" height="456" alt="GraphAllocBench scatter plot showing trade-offs between two objectives" loading="lazy">
   </a>
@@ -18,7 +18,7 @@ I’m a Computer Science and Engineering major at UCLA working on LLM steering. 
 
 **Zhiheng Jiang**, Yunzhe Wang, Ryan Marr, Ellen Novoseller, Benjamin T. Files, and Volkan Ustun<br>
 *IJCAI–ECAI Workshop on Multi-Objective Decision Making (MODeM), 2026 · Oral*<br>
-[Paper](https://modem2026.vub.ac.be/papers/MODeM_2026_paper_2.pdf) · [Code](https://github.com/jzh001/GraphAllocBench)
+[Paper](https://modem2026.vub.ac.be/papers/MODeM_2026_paper_2.pdf) · [Code](https://github.com/jzh001/GraphAllocBench) <a class="paper-easter-egg" href="{{ '/graphalloc-game/' | relative_url }}" title="Play the GraphAllocBench simulation" aria-label="Play the GraphAllocBench simulation"><span class="paper-easter-egg-icon" aria-hidden="true"></span></a>
 </div>
 </article>
 

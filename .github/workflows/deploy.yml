@@ -28,6 +28,11 @@ jobs:
         run: bundle exec jekyll build --strict_front_matter
       - name: Test generated site
         run: python3 -m unittest discover -s test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Test browser simulation engine
+        run: node --test test/graphalloc.test.mjs
       - uses: actions/upload-artifact@v4
         if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
         with:

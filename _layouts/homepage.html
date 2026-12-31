@@ -11,19 +11,19 @@
         <h1>{{ site.title | escape }}</h1>
         <p>CSE @ UCLA</p>
         <nav class="profile-links" aria-label="Profile links">
-          <a href="{{ site.cv | relative_url }}" aria-label="CV (PDF)" title="CV (PDF)">
+          <a class="profile-icon" href="{{ site.cv | relative_url }}" aria-label="CV (PDF)" title="CV (PDF)">
             <img src="{{ '/assets/icons/file-lines.svg' | relative_url }}" alt="" width="20" height="20">
           </a>
-          <a href="{{ site.scholar | escape }}" aria-label="Google Scholar" title="Google Scholar">
+          <a class="profile-icon" href="{{ site.scholar | escape }}" aria-label="Google Scholar" title="Google Scholar">
             <img src="{{ '/assets/icons/google-scholar.svg' | relative_url }}" alt="" width="20" height="20">
           </a>
-          <a href="{{ site.github | escape }}" aria-label="GitHub" title="GitHub">
+          <a class="profile-icon" href="{{ site.github | escape }}" aria-label="GitHub" title="GitHub">
             <img src="{{ '/assets/icons/github.svg' | relative_url }}" alt="" width="20" height="20">
           </a>
-          <a href="{{ site.linkedin | escape }}" aria-label="LinkedIn" title="LinkedIn">
+          <a class="profile-icon" href="{{ site.linkedin | escape }}" aria-label="LinkedIn" title="LinkedIn">
             <img src="{{ '/assets/icons/linkedin.svg' | relative_url }}" alt="" width="20" height="20">
           </a>
-          <a href="mailto:{{ site.email | escape }}" aria-label="Email" title="Email">
+          <a class="profile-icon" href="mailto:{{ site.email | escape }}" aria-label="Email" title="Email">
             <img src="{{ '/assets/icons/envelope.svg' | relative_url }}" alt="" width="20" height="20">
           </a>
         </nav>

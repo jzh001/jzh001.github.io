@@ -53,7 +53,7 @@ class SiteTests(unittest.TestCase):
 
     def test_profile_icons_have_accessible_links(self):
         home = Document(SITE / "index.html")
-        links = {link["aria-label"]: link.get("href") for link in home.attributes("a") if "aria-label" in link}
+        links = {link["aria-label"]: link.get("href") for link in home.attributes("a") if link.get("class") == "profile-icon"}
         self.assertEqual(links, {
             "CV (PDF)": "/assets/pdf/cv.pdf",
             "Google Scholar": "https://scholar.google.com/citations?user=MBfAK4MAAAAJ",
@@ -71,7 +71,7 @@ class SiteTests(unittest.TestCase):
         for page in pages:
             relative = page.relative_to(SITE).as_posix()
             document = Document(page)
-            for tag, attribute in (("a", "href"), ("link", "href"), ("img", "src")):
+            for tag, attribute in (("a", "href"), ("link", "href"), ("img", "src"), ("script", "src")):
                 for attributes in document.attributes(tag):
                     reference = attributes.get(attribute, "")
                     with self.subTest(page=relative, reference=reference):
@@ -85,6 +85,19 @@ class SiteTests(unittest.TestCase):
                         self.assertTrue(target.is_file(), f"Missing generated file {target}")
                         if url.fragment and target.suffix == ".html":
                             self.assertIn(unquote(url.fragment), Document(target).ids)
+
+    def test_graphalloc_game_has_entry_return_and_cpu_policy(self):
+        home = Document(SITE / "index.html")
+        self.assertTrue(any(link.get("href") == "/graphalloc-game/" for link in home.attributes("a")))
+        game = Document(SITE / "graphalloc-game/index.html")
+        self.assertIn({"class": "back-link", "href": "/#graphallocbench"}, game.attributes("a"))
+        self.assertIn({"type": "module", "src": "/assets/sim/game.js"}, game.attributes("script"))
+        tabs = {button["aria-controls"] for button in game.attributes("button") if button.get("role") == "tab"}
+        self.assertEqual(tabs, {"simulation-view", "policy-comparison"})
+        self.assertTrue(tabs <= set(game.ids))
+        self.assertIn("scenario-settings", {dialog.get("id") for dialog in game.attributes("dialog")})
+        self.assertTrue((SITE / "assets/sim/policy.json").is_file())
+        self.assertFalse((SITE / "training").exists())
 
     def test_publication_figures_are_linked_and_described(self):
         home = Document(SITE / "index.html")

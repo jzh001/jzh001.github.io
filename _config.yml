@@ -18,3 +18,4 @@ exclude:
   - LICENSE
   - README.md
   - test
+  - training
