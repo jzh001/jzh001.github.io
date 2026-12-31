@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor District · GraphAllocBench</title>
+  <meta name="description" content="Play a browser-based multi-agent GraphAllocBench resource allocation simulation.">
+  <link rel="stylesheet" href="/assets/sim/game.css">
+  <script type="module" src="/assets/sim/game.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <a class="back-link" href="/#graphallocbench"><span aria-hidden="true">←</span> Back to GraphAllocBench</a>
+
+    <header class="game-heading">
+      <p class="eyebrow">GraphAllocBench simulation</p>
+      <h1>Harbor District</h1>
+      <p class="intro">Restore services after a coastal storm. Allocate the city’s resources yourself or turn the response over to the agents.</p>
+    </header>
+
+    <div class="workspace-bar">
+      <div class="workspace-tabs" role="tablist" aria-label="Game workspace">
+        <button id="simulation-tab" type="button" role="tab" aria-controls="simulation-view" aria-selected="true">Simulation</button>
+        <button id="comparison-tab" type="button" role="tab" aria-controls="policy-comparison" aria-selected="false" tabindex="-1">Policy comparison</button>
+      </div>
+      <button id="settings-open" type="button" aria-haspopup="dialog" aria-controls="scenario-settings" disabled>Scenario settings</button>
+    </div>
+
+    <section class="view-panel" id="simulation-view" role="tabpanel" aria-labelledby="simulation-tab">
+      <div class="command-bar panel">
+        <div class="command-heading">
+          <p class="round" id="round">Round <strong>0 / 24</strong></p>
+          <p class="game-goal" id="goal"></p>
+        </div>
+        <div class="controls" role="group" aria-label="Rollout controls">
+          <button class="primary" id="play" type="button" disabled>Run agents</button>
+          <button id="step" type="button" disabled>Step round</button>
+          <button id="reset" type="button" disabled>Reset</button>
+          <label class="speed">Speed
+            <select id="speed">
+              <option value="1600">½×</option>
+              <option value="800" selected>1×</option>
+              <option value="400">2×</option>
+              <option value="200">4×</option>
+            </select>
+          </label>
+        </div>
+        <div class="command-status">
+          <p id="scenario-label"></p>
+          <p id="run-status" role="status">Loading city and policy…</p>
+        </div>
+      </div>
+
+      <section class="metrics" id="metrics" aria-label="City service coverage"></section>
+
+      <div class="game-grid">
+        <section class="panel city-panel" aria-labelledby="city-heading">
+          <div class="panel-heading">
+            <h2 id="city-heading">City operations</h2>
+            <div class="view-toggle" role="group" aria-label="City view">
+              <button id="map-view" type="button" aria-pressed="true">Map</button>
+              <button id="graph-view" type="button" aria-pressed="false">Network</button>
+            </div>
+          </div>
+
+          <div class="incident-report" id="incident-report" hidden>
+            <div class="incident-copy" role="status">
+              <p class="eyebrow" id="incident-type">Active incident</p>
+              <h3 id="incident-name"></h3>
+              <p id="incident-description"></p>
+              <p id="incident-effects"></p>
+            </div>
+            <p id="incident-duration" class="incident-duration"></p>
+            <div id="incident-impact" class="incident-impact" hidden>
+              <p id="incident-recalls"></p>
+              <div>
+                <p class="impact-label">Coverage change on impact</p>
+                <ul id="incident-deltas" class="incident-deltas"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="stock">
+            <h3>Shared resources</h3>
+            <div class="stock-grid" id="stock"></div>
+          </div>
+
+          <div class="board" id="board">
+            <svg class="board-art" id="board-art" viewBox="0 0 720 430" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="pins" id="pins" role="group" aria-label="City services"></div>
+          </div>
+
+          <div class="board-caption">
+            <span id="board-help">Select a service to inspect its resource needs.</span>
+            <span id="board-key">Ring shows production</span>
+          </div>
+
+          <section class="service-detail" aria-labelledby="service-name">
+            <div>
+              <p class="eyebrow" id="service-zone"></p>
+              <h3 id="service-name">Service details</h3>
+              <p class="service-stage" id="service-stage" hidden></p>
+              <p id="service-requirements" class="requirements"></p>
+            </div>
+            <div class="service-actions">
+              <p id="service-level"></p>
+              <button id="dispatch" type="button" disabled>Dispatch</button>
+              <button id="release" type="button" disabled>Release</button>
+            </div>
+          </section>
+
+          <section class="history" aria-labelledby="history-heading">
+            <h3 id="history-heading">Coverage by round</h3>
+            <svg id="history-chart" viewBox="0 0 500 104" role="img" aria-label="Coverage by round"></svg>
+            <p class="history-note" id="history-note" hidden>Dotted segments mark coverage changes before agents respond.</p>
+          </section>
+        </section>
+
+        <aside class="workspace" aria-label="Agent controls and activity">
+          <section class="panel agent-panel" aria-labelledby="agent-heading">
+            <div class="panel-heading">
+              <h2 id="agent-heading">Agents <span class="agent-count" id="agent-count"></span></h2>
+              <button id="add-agent" type="button" disabled>+ Add agent</button>
+            </div>
+            <p class="panel-help">Change priorities at any time. Each agent takes one turn per round.</p>
+            <div id="agents" class="agents"></div>
+          </section>
+
+          <section class="panel event-panel" aria-labelledby="activity-heading">
+            <div class="panel-heading">
+              <h2 id="activity-heading">Dispatch log</h2>
+              <span id="transfers" class="transfer-count">0 transfers</span>
+            </div>
+            <ol id="events" class="events" tabindex="0" aria-label="Recent dispatches">
+              <li class="empty">Run the agents or dispatch a bundle to get started.</li>
+            </ol>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view-panel panel comparison-panel" id="policy-comparison" role="tabpanel" aria-labelledby="comparison-tab" hidden>
+      <h2>Policy comparison</h2>
+      <p>Run the GNN, greedy, and random policies on the same incident schedules. Each run starts with an empty board and uses your current agents and priorities.</p>
+      <div class="comparison-controls">
+        <button class="primary" id="run-comparison" type="button" disabled>Run comparison</button>
+        <p id="comparison-status" role="status"></p>
+      </div>
+      <div id="comparison-results" class="comparison-results" hidden>
+        <h3>Mean preference-weighted coverage</h3>
+        <div id="comparison-cards" class="comparison-cards"></div>
+        <svg id="comparison-chart" viewBox="0 0 580 170" role="img" aria-label="Mean preference-weighted coverage by round and policy"></svg>
+        <p id="comparison-detail" class="comparison-detail"></p>
+      </div>
+    </section>
+
+    <dialog id="scenario-settings" class="scenario-dialog" aria-labelledby="settings-heading">
+      <div class="dialog-heading">
+        <h2 id="settings-heading">Scenario settings</h2>
+        <button id="settings-close" type="button" aria-label="Close scenario settings">×</button>
+      </div>
+      <form id="scenario-form" class="scenario-form">
+        <label for="scenario-mode">Objectives</label>
+        <select id="scenario-mode">
+          <option value="staged">Staged restoration</option>
+          <option value="smooth">Smooth recovery</option>
+        </select>
+        <p>Staged services unlock their main benefit after three bundles. Smooth services deliver a benefit from the first bundle.</p>
+        <label class="shocks-toggle"><input id="scenario-shocks" type="checkbox" checked> Random incidents</label>
+        <div class="seed-controls">
+          <label class="seed-label">Seed <input id="scenario-seed" type="number" min="0" max="4294967295" required></label>
+          <button id="shuffle-seed" type="button">Randomize seed</button>
+        </div>
+        <p>Reset replays the same seed. Apply settings to restart with your current agents and priorities.</p>
+        <button class="primary" type="submit">Apply and reset</button>
+      </form>
+    </dialog>
+
+    <div class="game-notes">
+      <details class="disclosure panel">
+        <summary>Story</summary>
+        <div class="disclosure-body prose">
+          <p>A coastal storm takes Harbor District’s utilities and transit offline. As the city reopens, crews can be called away, supplies can be delayed, and nearby wildfire smoke can send more residents to clinics and shelters. Help the district restore Health, Access, and Resilience before the end of the emergency shift.</p>
+          <p>Dispatch bundles yourself or assign priorities to the response agents. The map shows where they work, and the network shows which services compete for each resource.</p>
+        </div>
+      </details>
+
+      <details class="disclosure panel">
+        <summary>How it works</summary>
+        <div class="disclosure-body prose">
+          <h3>Allocation and coverage</h3>
+          <p>Each service runs on bundles of required resources. Coverage divides the benefit delivered now by the benefit of fully meeting current demand. A surge can lower coverage by raising that target. A major supply cut lasts seven rounds and pauses the newest allocations using affected resources until the city is within capacity. The incident panel shows the drop before agents take their turns.</p>
+          <p>In Staged restoration, Harbor Hospital, Bus Exchange, and Flood Pumps must reach three bundles for their main payoff. This is inspired by the sparse rewards and local optima described in <a href="https://arxiv.org/html/2601.20753v4#S5.SS1">GraphAllocBench’s failure cases</a>. Lights, vehicles, and crews can arrive over several turns before a service can fully open.</p>
+          <h3>Training the graph policy</h3>
+          <p>A bipartite graph connects services to required resources. The same network passes messages from services to resources and back. It sees current supply, demand, and agent priorities, then scores dispatching or releasing a bundle.</p>
+          <p id="training-note">The policy learns from a planner that looks ahead far enough to complete a staged service when the resources are available. Training uses objective curves from <a href="https://github.com/jzh001/GraphAllocBench">GraphAllocBench’s CityPlannerEnv</a> in both modes. The exported network runs on the browser CPU.</p>
+          <h3>Reference policies</h3>
+          <p>Greedy picks the legal move with the greatest immediate preference-weighted coverage gain, accounting for the transfer cost. Random samples a legal dispatch or transfer uniformly. The comparison averages independent rollouts over 16 paired seeds, with the same roster, turn order, and incident schedule for each policy within a seed.</p>
+        </div>
+      </details>
+    </div>
+
+    <noscript><p class="noscript">Enable JavaScript to play the simulation.</p></noscript>
+  </main>
+</body>
+</html>

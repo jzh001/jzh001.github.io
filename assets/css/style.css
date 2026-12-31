@@ -588,6 +588,41 @@ main h2:not(:first-child) {
   font-size: 0.95rem;
 }
 
+.paper-easter-egg {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-left: 0.2rem;
+  border-radius: 50%;
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+.paper-easter-egg-icon {
+  box-sizing: border-box;
+  width: 1rem;
+  height: 1.25rem;
+  border: 1px solid rgba(88, 58, 131, 0.3490196078);
+  border-radius: 50% 50% 47% 47%/63% 63% 38% 38%;
+  background: radial-gradient(circle at 34% 23%, #fff4c7 0 7%, transparent 9%), radial-gradient(circle at 66% 70%, #fff0ef 0 6%, transparent 8%), linear-gradient(166deg, #ffd15c 0 28%, #ed74aa 29% 49%, #9b7be4 50% 64%, #67d1b4 65% 82%, #5ca6df 83%);
+  box-shadow: inset -1px -1px 2px rgba(54, 37, 93, 0.2196078431);
+  transform: rotate(16deg);
+}
+
+.paper-easter-egg:is(:hover, :focus-visible) {
+  background: #f4edf9;
+}
+
+.paper-easter-egg:is(:hover, :focus-visible) .paper-easter-egg-icon {
+  transform: rotate(-8deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper-easter-egg-icon {
+    transition: transform 150ms ease-out;
+  }
+}
 .experience-list {
   display: grid;
   gap: 1.15rem;
